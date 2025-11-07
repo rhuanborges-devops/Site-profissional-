@@ -1,89 +1,454 @@
-<!DOCTYPE html>
+<!doctype html>
+<!--
+  index.html — Site HTML5 completo, sem dependências externas.
+  - Linguagem: pt-BR
+  - Acessibilidade: links de pular conteúdo, roles, labels, foco visível
+  - Responsivo: layout fluido + media queries
+  - SEO: metatags, Open Graph, JSON-LD (schema.org)
+  - Formulário: validação front-end e fallback (mailto)
+  - Comentários explicativos ao longo do arquivo
+-->
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Site Minimalista</title>
-    <style>
-        * { margin:0; padding:0; box-sizing:border-box; font-family: 'Arial', sans-serif; }
-        body { display:flex; flex-direction:column; min-height:100vh; background:#f9f9f9; color:#333; line-height:1.6; }
-        a { text-decoration:none; color:inherit; }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Rhuan Borges — SRE & DevOps</title>
 
-        header { background:#007BFF; color:white; padding:1rem 2rem; text-align:center; }
-        header h1 { font-size:2rem; }
-        nav { margin-top:0.5rem; }
-        nav a { margin:0 1rem; font-weight:bold; color:white; }
-        nav a:hover { text-decoration:underline; }
+  <!-- SEO / Social -->
+  <meta name="description" content="Portfólio de Rhuan Borges — SRE júnior, DevOps. Infraestrutura como código, Docker, observabilidade e automação." />
+  <meta name="author" content="Rhuan Borges da Silva" />
+  <meta property="og:title" content="Rhuan Borges — SRE & DevOps" />
+  <meta property="og:description" content="Portfólio de Rhuan Borges — Infraestrutura como código, Docker, Prometheus, Terraform." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="" /> <!-- coloque URL de imagem se tiver -->
+  <meta name="twitter:card" content="summary_large_image" />
 
-        main { flex:1; max-width:1000px; margin:0 auto; padding:2rem; }
-        section { margin-bottom:3rem; padding:1rem 0; }
-        h2 { margin-bottom:1rem; font-size:1.8rem; color:#007BFF; }
-        p { margin-bottom:1rem; }
+  <!-- Preferências e PWA (base) -->
+  <meta name="theme-color" content="#0f1724" />
 
-        .services { display:flex; flex-wrap:wrap; gap:1.5rem; justify-content:space-between; }
-        .card { background:white; flex:1 1 30%; padding:1.5rem; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1); transition:transform 0.2s; }
-        .card:hover { transform:translateY(-5px); }
-        .card h3 { margin-bottom:0.5rem; color:#333; }
-        .card p { font-size:0.95rem; color:#555; }
+  <!-- Favicon simples (SVG data URI) -->
+  <link rel="icon" href='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23346df6%22/%3E%3Ctext x=%2250%22 y=%2258%22 font-size=%2248%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Segoe UI, Roboto, Arial%22%3ER%3C/text%3E%3C/svg%3E' type="image/svg+xml">
 
-        footer { background:#333; color:white; text-align:center; padding:1rem 2rem; }
+  <!-- Structured data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Rhuan Borges",
+    "jobTitle": "SRE / DevOps",
+    "description": "SRE júnior com experiência em Linux, Docker, Terraform e observabilidade.",
+    "url": ".",
+    "email": "mailto:seu-email@exemplo.com"
+  }
+  </script>
 
-        @media(max-width:768px) {
-            .services { flex-direction:column; }
-            nav a { display:block; margin:0.5rem 0; }
-        }
-    </style>
+  <!-- ===== CSS interno (single-file) ===== -->
+  <style>
+    /* CSS Moderno e Responsivo - variáveis para fácil customização */
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #9aa4b2;
+      --accent: #3b82f6;
+      --surface: #0f1724;
+      --glass: rgba(255,255,255,0.03);
+      --radius: 12px;
+      --max-w: 1100px;
+      --ff: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--ff);
+      background:linear-gradient(180deg,var(--bg) 0%, #071026 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:20px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .page {
+      width:100%;
+      max-width:var(--max-w);
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    /* Skip link para acessibilidade */
+    .skip-link{
+      position: absolute;
+      left: -999px;
+      top: auto;
+      width:1px;
+      height:1px;
+      overflow:hidden;
+    }
+    .skip-link:focus{
+      left: 12px;
+      top: 12px;
+      width: auto;
+      height: auto;
+      padding:8px 12px;
+      background:var(--accent);
+      color:#fff;
+      border-radius:6px;
+      z-index:1000;
+    }
+
+    /* Cabeçalho */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:52px; height:52px; border-radius:10px;
+      display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(135deg,#60a5fa,#2563eb);
+      font-weight:700;
+    }
+    nav{display:flex; gap:10px}
+    nav a{
+      color:var(--muted); text-decoration:none; padding:8px 10px; border-radius:8px;
+    }
+    nav a:hover, nav a:focus{ color:#fff; background:var(--glass); outline: none; }
+
+    .cta{
+      background:linear-gradient(90deg,var(--accent),#0366d6);
+      padding:8px 12px; border-radius:10px; color:white; text-decoration:none;
+    }
+
+    /* Layout principal */
+    .hero{
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:22px;
+      align-items:start;
+    }
+    .hero h1{font-size:32px; margin:8px 0 10px;}
+    .hero p{color:var(--muted); margin:0 0 16px;}
+
+    .profile-card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:18px; border-radius:var(--radius); border:1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px);
+    }
+    .avatar{
+      width:72px; height:72px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+      font-size:26px; font-weight:700;
+      background:linear-gradient(90deg,#60a5fa,#2563eb);
+    }
+
+    /* Cards / grid */
+    .grid{
+      display:grid; gap:14px;
+      grid-template-columns: repeat(3,1fr);
+      margin-top:16px;
+    }
+    .card{
+      background:var(--card); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.02);
+    }
+    .projects{
+      display:grid; gap:12px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .project .thumb{
+      height:140px; border-radius:8px; background:linear-gradient(90deg,#111827,#0f1724);
+      display:flex; align-items:center; justify-content:center; color:var(--muted);
+    }
+
+    /* Contato */
+    form{display:grid; gap:10px}
+    input, textarea, select{
+      background:#071227; color:#e6eef6; border:1px solid rgba(255,255,255,0.03); padding:10px; border-radius:8px;
+      font-size:15px;
+    }
+    input:focus, textarea:focus, select:focus{ outline:2px solid rgba(59,130,246,0.18); border-color:rgba(59,130,246,0.6); }
+
+    .row{display:flex; gap:10px}
+    .row > *{flex:1}
+
+    /* Rodapé */
+    footer{display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--muted); font-size:14px}
+
+    /* Responsividade */
+    @media (max-width: 980px){
+      .hero{ grid-template-columns: 1fr; }
+      .grid{ grid-template-columns: repeat(2,1fr); }
+      .projects{ grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 560px){
+      nav{ display:none; } /* para exemplo — normalmente usar um menu hamburguer */
+      .grid{ grid-template-columns: 1fr; }
+      .projects{ grid-template-columns: 1fr; }
+      .hero h1{ font-size:24px; }
+      footer{ flex-direction:column; align-items:flex-start; gap:6px; }
+    }
+
+    /* Foco visível (boa prática a11y) */
+    :focus{ outline: 3px solid rgba(59,130,246,0.28); outline-offset:3px; }
+
+    /* Utilitários */
+    .muted{ color:var(--muted); }
+    .btn{ padding:10px 14px; border-radius:10px; text-decoration:none; display:inline-block; }
+    .btn-primary{ background:linear-gradient(90deg,var(--accent),#2b6cb0); color:white; }
+    .btn-ghost{ background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted); }
+  </style>
 </head>
+
 <body>
-    <header>
-        <h1>Meu Site Minimalista</h1>
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#sobre">Sobre</a>
-            <a href="#servicos">Serviços</a>
-            <a href="#contato">Contato</a>
-        </nav>
+  <!-- Skip link para pular navegação e chegar ao conteúdo principal -->
+  <a href="#main-content" class="skip-link">Pular para o conteúdo</a>
+
+  <div class="page" role="document" aria-labelledby="pageTitle">
+
+    <!-- HEADER -->
+    <header role="banner" aria-label="Cabeçalho do site">
+      <div class="brand" aria-hidden="false">
+        <div class="logo" aria-hidden="true">R</div>
+        <div>
+          <div id="pageTitle" style="font-weight:700">Rhuan Borges</div>
+          <div class="muted" style="font-size:13px">SRE • DevOps • Observabilidade</div>
+        </div>
+      </div>
+
+      <!-- Navegação principal (use hrefs de âncoras internas) -->
+      <nav role="navigation" aria-label="Menu principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+        <a class="cta" href="#contato">Contratar</a>
+      </nav>
     </header>
 
-    <main>
-        <section id="home">
-            <h2>Bem-vindo!</h2>
-            <p>Este site minimalista é feito com HTML5 e CSS puro, projetado para ser limpo, moderno e responsivo. Navegue pelas seções e conheça mais sobre nós.</p>
-        </section>
+    <!-- MAIN -->
+    <main id="main-content" role="main" aria-labelledby="heroTitle">
 
-        <section id="sobre">
-            <h2>Sobre</h2>
-            <p>Somos uma equipe dedicada a criar experiências digitais simples e funcionais. Acreditamos que menos é mais, combinando estética minimalista com usabilidade.</p>
-        </section>
+      <!-- HERO -->
+      <section class="hero" aria-labelledby="heroTitle">
+        <div>
+          <p class="muted">Olá, eu sou</p>
+          <h1 id="heroTitle">Rhuan Borges — infraestrutura escalável, automação e observabilidade</h1>
+          <p class="muted">SRE júnior com background em Linux e experiência prática com Docker, Terraform, GitLab/GitHub Actions e monitoramento com Prometheus/Grafana.</p>
 
-        <section id="servicos">
-            <h2>Serviços</h2>
-            <div class="services">
-                <div class="card">
-                    <h3>Design Responsivo</h3>
-                    <p>Criação de layouts que funcionam perfeitamente em qualquer dispositivo, mantendo a experiência do usuário consistente.</p>
-                </div>
-                <div class="card">
-                    <h3>Desenvolvimento Web</h3>
-                    <p>Construímos sites e aplicações web limpos, eficientes e fáceis de manter, com foco na performance e acessibilidade.</p>
-                </div>
-                <div class="card">
-                    <h3>Consultoria UX/UI</h3>
-                    <p>Oferecemos orientação para melhorar a experiência do usuário e a interface, garantindo uma navegação intuitiva.</p>
-                </div>
+          <p>
+            <a class="btn btn-primary" href="#projetos">Ver projetos</a>
+            <a class="btn btn-ghost" href="#contato">Fale comigo</a>
+          </p>
+
+          <!-- Serviços resumidos -->
+          <div class="grid" aria-label="Serviços rápidos">
+            <article class="card" aria-labelledby="s1">
+              <h3 id="s1">Infraestrutura como Código</h3>
+              <p class="muted">Terraform modular, state remoto, boas práticas para cloud.</p>
+            </article>
+
+            <article class="card" aria-labelledby="s2">
+              <h3 id="s2">Contêineres</h3>
+              <p class="muted">Docker, Docker Compose e preparação para Kubernetes.</p>
+            </article>
+
+            <article class="card" aria-labelledby="s3">
+              <h3 id="s3">Observabilidade</h3>
+              <p class="muted">Métricas, dashboards e alertas com Prometheus & Grafana.</p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Cartão lateral: perfil / contato rápido -->
+        <aside class="profile-card" aria-labelledby="perfilTitle">
+          <div style="display:flex; gap:12px; align-items:center">
+            <div class="avatar" aria-hidden="true">RB</div>
+            <div>
+              <div id="perfilTitle" style="font-weight:700">Rhuan Borges</div>
+              <div class="muted" style="font-size:13px">SRE / DevOps — Brasil</div>
             </div>
-        </section>
+          </div>
 
-        <section id="contato">
-            <h2>Contato</h2>
-            <p>Entre em contato através do e-mail: <a href="mailto:contato@exemplo.com">contato@exemplo.com</a> ou pelo telefone: (11) 99999-9999.</p>
-            <p>Siga-nos nas redes sociais para acompanhar novidades e projetos.</p>
-        </section>
+          <ul style="margin-top:10px; color:var(--muted); padding-left:18px">
+            <li>Certificações: AWS Cloud Practitioner, AZ-900, FinOps</li>
+            <li>Ferramentas: Linux, Docker, Terraform, GitLab</li>
+          </ul>
+
+          <div style="display:flex; gap:8px; margin-top:12px">
+            <a class="btn btn-primary" href="#contato">Enviar Mensagem</a>
+            <a class="btn btn-ghost" href="#projetos">Portfólio</a>
+          </div>
+        </aside>
+      </section>
+
+      <!-- PROJETOS -->
+      <section id="projetos" aria-labelledby="projTitle" style="margin-top:10px">
+        <h2 id="projTitle">Projetos em destaque</h2>
+        <p class="muted">Trabalhos, exemplos de pipelines e infra. Substitua pelas suas URLs/descrições reais.</p>
+
+        <div class="projects" style="margin-top:12px">
+          <article class="project" aria-labelledby="p1">
+            <div class="thumb" aria-hidden="true">Imagem / screenshot</div>
+            <h3 id="p1">Pipeline CI/CD com GitLab</h3>
+            <p class="muted">Pipeline com estágios de build, test e deploy. Runners customizados e segurança de segredos.</p>
+            <p><a href="#" class="muted">Ver repositório</a></p>
+          </article>
+
+          <article class="project" aria-labelledby="p2">
+            <div class="thumb" aria-hidden="true">Imagem / screenshot</div>
+            <h3 id="p2">Infra com Terraform</h3>
+            <p class="muted">Módulos para rede, IAM e recursos de aplicação com state remoto (S3 + DynamoDB).</p>
+            <p><a href="#" class="muted">Ver repositório</a></p>
+          </article>
+
+          <article class="project" aria-labelledby="p3">
+            <div class="thumb" aria-hidden="true">Imagem / screenshot</div>
+            <h3 id="p3">Observabilidade</h3>
+            <p class="muted">Prometheus para métricas, Grafana dashboards e alertas via Alertmanager.</p>
+            <p><a href="#" class="muted">Ver dashboard</a></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- SOBRE -->
+      <section id="sobre" aria-labelledby="sobreTitle" style="margin-top:14px">
+        <h2 id="sobreTitle">Sobre mim</h2>
+        <p class="muted">Breve apresentação profissional e objetivos de carreira.</p>
+
+        <p>Trabalho com administração de sistemas Linux (8 meses de experiência em ambiente corporativo), busco atuar como SRE júnior. Gosto de automação, segurança e observabilidade. Estudo Docker, Terraform, Ansible e Kubernetes.</p>
+
+        <details style="margin-top:10px; background:var(--card); padding:12px; border-radius:10px">
+          <summary style="cursor:pointer">Habilidades técnicas</summary>
+          <ul style="margin-top:8px" class="muted">
+            <li>Linux / Shell scripting</li>
+            <li>Docker, Docker Compose</li>
+            <li>Terraform (módulos, state remoto)</li>
+            <li>Ansible básico</li>
+            <li>Monitoramento: Prometheus & Grafana</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- CONTATO -->
+      <section id="contato" aria-labelledby="contatoTitle" style="margin-top:14px">
+        <h2 id="contatoTitle">Contato</h2>
+        <p class="muted">Preencha o formulário abaixo — este exemplo faz validação front-end e demonstração de envio (sem backend).</p>
+
+        <!--
+          Form: em produção aponte action para um endpoint real (API, Netlify Forms, Formspree, etc.).
+          Aqui usamos um fallback JS + mailto. Remova mailto para garantir envio via servidor.
+        -->
+        <form id="contactForm" novalidate aria-label="Formulário de contato">
+          <div class="row" role="group" aria-label="Dados pessoais">
+            <label class="sr-only" for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" placeholder="Seu nome" required minlength="2" />
+
+            <label class="sr-only" for="email">E-mail</label>
+            <input id="email" name="email" type="email" placeholder="seu@exemplo.com" required />
+          </div>
+
+          <label class="sr-only" for="assunto">Assunto</label>
+          <input id="assunto" name="assunto" type="text" placeholder="Assunto" required />
+
+          <label class="sr-only" for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="6" placeholder="Escreva sua mensagem" required minlength="10"></textarea>
+
+          <div style="display:flex; gap:10px; align-items:center; margin-top:4px">
+            <button id="submitBtn" type="submit" class="btn btn-primary">Enviar</button>
+            <button id="resetBtn" type="button" class="btn btn-ghost">Limpar</button>
+            <small id="status" class="muted">Nenhuma mensagem enviada ainda.</small>
+          </div>
+        </form>
+
+        <!-- Instruções rápidas (visíveis apenas para desenvolvedores) -->
+        <p class="muted" style="margin-top:8px; font-size:13px">Dica: para envio real, configure um endpoint POST e remova o código `mailto` no JavaScript abaixo.</p>
+      </section>
     </main>
 
-    <footer>
-        <p>&copy; 2025 Meu Site Minimalista. Todos os direitos reservados.</p>
+    <!-- FOOTER -->
+    <footer role="contentinfo" aria-label="Rodapé">
+      <div>© <span id="year"></span> Rhuan Borges — Todos os direitos reservados</div>
+      <div class="muted">Feito com HTML5 • Acessível • Responsivo</div>
     </footer>
+  </div>
+
+  <!-- ===== JavaScript: melhoria progressiva (no final do body) ===== -->
+  <script>
+    // Atualiza ano no rodapé automaticamente
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Acessibilidade: adiciona classe .sr-only (visualmente oculta) se não existe
+    (function ensureSrOnly(){
+      if(!document.querySelector('.sr-only')){
+        const style = document.createElement('style');
+        style.innerHTML = '.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }';
+        document.head.appendChild(style);
+      }
+    })();
+
+    // Validação simples e envio simulado (fallback mailto)
+    const form = document.getElementById('contactForm');
+    const statusEl = document.getElementById('status');
+    const submitBtn = document.getElementById('submitBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function validateEmail(email){
+      // validação simples (não perfeita)
+      return /^\S+@\S+\.\S+$/.test(email);
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const nome = form.nome.value.trim();
+      const email = form.email.value.trim();
+      const assunto = form.assunto.value.trim();
+      const mensagem = form.mensagem.value.trim();
+
+      // validações
+      if(nome.length < 2){ alert('Por favor insira um nome válido.'); form.nome.focus(); return; }
+      if(!validateEmail(email)){ alert('E-mail inválido.'); form.email.focus(); return; }
+      if(assunto.length === 0){ alert('Por favor informe o assunto.'); form.assunto.focus(); return; }
+      if(mensagem.length < 10){ alert('Mensagem muito curta.'); form.mensagem.focus(); return; }
+
+      // Simulação de envio: mostra status e limpa formulário
+      statusEl.textContent = 'Enviando...';
+      submitBtn.disabled = true;
+
+      setTimeout(function(){
+        statusEl.textContent = 'Mensagem enviada com sucesso — obrigado!';
+        // fallback: abrir cliente de email (opcional) - comentar se não quiser
+        const mailto = `mailto:seu-email@exemplo.com?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent('Nome: '+nome+'\\nE-mail: '+email+'\\n\\n'+mensagem)}`;
+        // window.location.href = mailto; // descomente para abrir cliente de email
+        form.reset();
+        submitBtn.disabled = false;
+      }, 900);
+    });
+
+    resetBtn.addEventListener('click', function(){ form.reset(); statusEl.textContent = 'Formulário limpo.'; });
+
+    // Melhoria: ao navegar para #contato, coloca foco no primeiro campo
+    if(location.hash === '#contato'){
+      const el = document.getElementById('nome');
+      if(el) setTimeout(()=> el.focus(), 300);
+    }
+  </script>
+
+  <!--
+    Próximos passos / personalização sugerida:
+    - Substitua "seu-email@exemplo.com" pelo seu e-mail real ou integre com um backend.
+    - Troque as thumbs por imagens reais (usar <img src=\"...\" alt=\"...\"> dentro de .thumb).
+    - Adicione um menu responsivo (hamburger) para telas pequenas.
+    - Para deploy rápido: GitHub Pages, Netlify, Vercel ou um bucket S3 público com CDN.
+  -->
+
 </body>
 </html>
-

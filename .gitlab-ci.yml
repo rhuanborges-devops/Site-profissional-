@@ -4,11 +4,13 @@ stages:
 
 job_build:
   stage: build
+  image: docker:latest
   script:
     - docker build -t meu-site .
 
 job_deploy:
   stage: deploy
+  image: docker:latest
   script:
     - docker run -d -p 8080:80 meu-site
   tags:

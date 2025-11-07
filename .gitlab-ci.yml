@@ -1,0 +1,15 @@
+stages:
+  - build
+  - deploy
+
+job_build:
+  stage: build
+  script:
+    - docker build -t meu-site .
+
+job_deploy:
+  stage: deploy
+  script:
+    - docker run -d -p 8080:80 meu-site
+  tags:
+    - docker

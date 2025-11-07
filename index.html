@@ -1,39 +1,49 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meu Site Simples</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Minimalista</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+        body { display:flex; flex-direction:column; min-height:100vh; background:#f5f5f5; color:#333; }
+        header { background:#007BFF; color:white; padding:1rem 2rem; text-align:center; }
+        nav { margin-top:0.5rem; }
+        nav a { color:white; text-decoration:none; margin:0 1rem; font-weight:bold; }
+        nav a:hover { text-decoration:underline; }
+        main { flex:1; padding:2rem; max-width:900px; margin:0 auto; }
+        section { margin-bottom:2rem; }
+        h1,h2 { margin-bottom:1rem; }
+        p { line-height:1.6; margin-bottom:1rem; }
+        footer { background:#333; color:white; text-align:center; padding:1rem 2rem; }
+        @media (max-width:600px) { nav a { display:block; margin:0.5rem 0; } }
+    </style>
 </head>
 <body>
-  <header>
-    <h1>Bem-vindo ao meu site!</h1>
-    <nav>
-      <a href="#">Início</a>
-      <a href="#">Sobre</a>
-      <a href="#">Contato</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="intro">
-      <h2>Site em HTML5 e CSS</h2>
-      <p>Este é um site simples rodando no Nginx com Docker Compose.</p>
-    </section>
-
-    <section class="info">
-      <h3>O que estou aprendendo?</h3>
-      <ul>
-        <li>Docker e Docker Compose</li>
-        <li>GitLab CI/CD</li>
-        <li>Kubernetes e DevOps</li>
-      </ul>
-    </section>
-  </main>
-
-  <footer>
-    <p>&copy; 2025 - Criado por Rhuan Borges</p>
-  </footer>
+    <header>
+        <h1>Meu Site Minimalista</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+    <main>
+        <section id="home">
+            <h2>Bem-vindo!</h2>
+            <p>Este é um site minimalista feito com HTML5 e CSS. Ele é responsivo e fácil de entender.</p>
+        </section>
+        <section id="sobre">
+            <h2>Sobre</h2>
+            <p>Nosso objetivo é criar experiências limpas e intuitivas para os usuários. Menos é mais!</p>
+        </section>
+        <section id="contato">
+            <h2>Contato</h2>
+            <p>E-mail: <a href="mailto:contato@exemplo.com">contato@exemplo.com</a></p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Meu Site Minimalista. Todos os direitos reservados.</p>
+    </footer>
 </body>
 </html>
